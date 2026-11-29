@@ -1,0 +1,350 @@
+{
+  "reviewed_at": "2026-11-29",
+  "review_after_days": 30,
+  "directory": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative/canada-greener-homes-affordability-program.html",
+  "directory_note": "The federal affordability program is delivered by participating provincial and territorial organizations. This is a curated selection, not every Canadian rebate. Federal funding listed on a provincial offer is not automatically a second rebate.",
+  "programs": [
+    {
+      "id": "bc-energy-savings",
+      "name": "BC Energy Savings Program",
+      "provinces": [
+        "BC"
+      ],
+      "projects": [
+        "heat-pump",
+        "water-heating"
+      ],
+      "tenures": [
+        "owner",
+        "tenant",
+        "landlord"
+      ],
+      "status": "application-route",
+      "summary": "Income-qualified support for eligible heat pumps and heat-pump water heaters. Amounts and qualifying heating sources depend on the household and building.",
+      "first": "Pre-register and receive an eligibility code before the upgrade.",
+      "steps": [
+        "Check household, utility and building requirements.",
+        "Pre-register and obtain the program’s eligibility code.",
+        "Use an Energy Savings Program registered contractor.",
+        "Complete the approved work while the code is valid; the contractor claims the rebate."
+      ],
+      "checks": [
+        "Income qualification and property conditions",
+        "Electricity account and existing heating fuel",
+        "Landlord or strata consent if applicable",
+        "Code validity and registered contractor"
+      ],
+      "url": "https://betterhomesbc.ca/learn-about-programs/energy-savings-program/",
+      "source_date": "Requirements changed July 6, 2026",
+      "reviewed_at": "2026-11-29",
+      "warning": "Rented homes require the eligible household’s utility account and landlord consent. Utility accounts in a landlord’s or strata corporation’s name are not eligible under the general requirements."
+    },
+    {
+      "id": "on-heat-pumps",
+      "name": "Ontario Home Renovation Savings: heat pumps",
+      "provinces": [
+        "ON"
+      ],
+      "projects": [
+        "heat-pump"
+      ],
+      "tenures": [
+        "owner",
+        "landlord"
+      ],
+      "status": "application-route",
+      "summary": "A participating contractor submits the heat-pump application. This stream does not require a home energy assessment, but pre-installation approval is mandatory.",
+      "first": "Get written pre-installation approval before installation.",
+      "steps": [
+        "Check the home’s ownership, heating fuel and utility connection.",
+        "Select a participating HVAC contractor and an eligible model.",
+        "Have the contractor submit the pre-installation application and wait for approval.",
+        "Install the approved system and complete the post-installation claim."
+      ],
+      "checks": [
+        "Home type and age",
+        "Enbridge natural-gas account or qualifying Ontario grid connection",
+        "Qualified model and participating contractor",
+        "Written pre-approval"
+      ],
+      "url": "https://www.homerenovationsavings.ca/heat-pumps",
+      "source_date": "Not stated",
+      "reviewed_at": "2026-11-29",
+      "warning": "Cornwall Electric grid eligibility differs; use the program’s exact utility criteria. A tenant’s property owner must apply."
+    },
+    {
+      "id": "on-assessed-upgrades",
+      "name": "Ontario Home Renovation Savings: assessed upgrades",
+      "provinces": [
+        "ON"
+      ],
+      "projects": [
+        "insulation",
+        "windows",
+        "air-sealing",
+        "water-heating"
+      ],
+      "tenures": [
+        "owner",
+        "landlord"
+      ],
+      "status": "application-route",
+      "summary": "The assessed bundle covers eligible insulation, windows/doors, air sealing and heat-pump water heaters. At least two eligible upgrades are required for this bundle.",
+      "first": "Arrange the initial home energy assessment before work.",
+      "steps": [
+        "Check the assessed-bundle requirements and eligible property.",
+        "Book the initial assessment with a program service organization.",
+        "Plan at least two eligible recommended upgrades.",
+        "Follow the program’s final-assessment and claim instructions."
+      ],
+      "checks": [
+        "Pre-work assessment",
+        "At least two eligible measures",
+        "Required professional installation",
+        "Post-work documents"
+      ],
+      "url": "https://www.homerenovationsavings.ca/help-and-support",
+      "source_date": "Not stated",
+      "reviewed_at": "2026-11-29",
+      "warning": "This is the assessed bundle. Other separate streams can have different rules; do not combine their application sequences."
+    },
+    {
+      "id": "mb-assistance",
+      "name": "Manitoba Energy Efficiency Assistance Program",
+      "provinces": [
+        "MB"
+      ],
+      "projects": [
+        "insulation",
+        "heat-pump",
+        "windows",
+        "air-sealing"
+      ],
+      "tenures": [
+        "owner",
+        "tenant",
+        "landlord"
+      ],
+      "status": "application-route",
+      "summary": "Income-qualified households can be assessed for supported efficiency upgrades. The program covers eligible owner-occupied and rental homes; housing type and heating equipment matter.",
+      "first": "Apply for qualification and the program assessment before arranging work.",
+      "steps": [
+        "Submit the eligibility application and required income or qualifying documents.",
+        "Arrange the program’s home energy assessment.",
+        "Choose a registered program contractor for approved work.",
+        "Wait for project approval, then complete the upgrade and sign off."
+      ],
+      "checks": [
+        "Household and dwelling eligibility",
+        "Tenant consent for landlord applications",
+        "Assessment recommendations",
+        "Registered contractor and approval"
+      ],
+      "url": "https://efficiencymb.ca/my-home/energy-efficiency-assistance-program/",
+      "source_date": "Not stated",
+      "reviewed_at": "2026-11-29",
+      "warning": ""
+    },
+    {
+      "id": "ns-homewarming",
+      "name": "Nova Scotia HomeWarming",
+      "provinces": [
+        "NS"
+      ],
+      "projects": [
+        "insulation",
+        "air-sealing",
+        "heat-pump"
+      ],
+      "tenures": [
+        "owner"
+      ],
+      "status": "application-route",
+      "summary": "Lower-income homeowners can apply for an assessment and approved no-charge upgrades. Equipment is selected through the assessment; applying does not promise a particular heat pump.",
+      "first": "Apply to HomeWarming before hiring work on the assumption it will be reimbursed.",
+      "steps": [
+        "Gather proof of income and home ownership.",
+        "Apply to HomeWarming.",
+        "If accepted, receive the home assessment and recommendations.",
+        "Efficiency Nova Scotia approves and arranges eligible work and final assessment."
+      ],
+      "checks": [
+        "Income qualification",
+        "Year-round primary residence",
+        "Ownership documents",
+        "Approval of recommended measures"
+      ],
+      "url": "https://www.efficiencyns.ca/programs-rebates/homewarming",
+      "source_date": "Not stated",
+      "reviewed_at": "2026-11-29",
+      "warning": ""
+    },
+    {
+      "id": "nl-greener-homes",
+      "name": "Newfoundland and Labrador TakeCharge Greener Homes",
+      "provinces": [
+        "NL"
+      ],
+      "projects": [
+        "insulation",
+        "air-sealing",
+        "heat-pump",
+        "ventilation"
+      ],
+      "tenures": [
+        "owner",
+        "landlord"
+      ],
+      "status": "limited-funding",
+      "summary": "Income-eligible, coordinated upgrades through Newfoundland Power and Newfoundland and Labrador Hydro. The provider warns that applications may wait for the next funding period.",
+      "first": "Apply first; obtain the assessment code and later project approval before work.",
+      "steps": [
+        "Submit the household and property application.",
+        "Receive the assessment approval code and use a participating auditor.",
+        "Obtain contractor quotes for the recommended measures.",
+        "Wait for project approval, complete approved work, then arrange the final assessment."
+      ],
+      "checks": [
+        "Income and property eligibility",
+        "Utility and grid/community route",
+        "Tenant consent for rental-property applications",
+        "Assessment approval and separate project approval"
+      ],
+      "url": "https://takechargenl.ca/greenerhomes/",
+      "source_date": "Not stated",
+      "reviewed_at": "2026-11-29",
+      "warning": "The provider says this year’s funding is filling quickly; applications may remain queued for April 2027. Isolated diesel communities have tailored offers."
+    },
+    {
+      "id": "pei-free-insulation",
+      "name": "PEI Free Home Insulation",
+      "provinces": [
+        "PE"
+      ],
+      "projects": [
+        "insulation"
+      ],
+      "tenures": [
+        "owner"
+      ],
+      "status": "application-route",
+      "summary": "A direct-install insulation route for qualifying owner-occupied primary residences, with household-income and assessed-property-value tests.",
+      "first": "Apply through Access PEI and wait for approval before work.",
+      "steps": [
+        "Check the household-income and assessed-value limits.",
+        "Confirm the home is your primary residence.",
+        "Apply at an Access PEI location.",
+        "Wait for approval and the program-arranged insulation work."
+      ],
+      "checks": [
+        "Income qualification",
+        "Ownership and primary residence",
+        "Assessed value",
+        "Approval before any work"
+      ],
+      "url": "https://www.princeedwardisland.ca/en/information/energy/home-insulation-programs",
+      "source_date": "September 2, 2026",
+      "reviewed_at": "2026-11-29",
+      "warning": ""
+    },
+    {
+      "id": "pei-insulation-rebates",
+      "name": "PEI Home Insulation Rebates",
+      "provinces": [
+        "PE"
+      ],
+      "projects": [
+        "insulation",
+        "windows",
+        "air-sealing"
+      ],
+      "tenures": [
+        "owner",
+        "landlord"
+      ],
+      "status": "application-route",
+      "summary": "Rebates for eligible insulation, windows/doors and air-tightness improvements, using a before-and-after energy-audit process.",
+      "first": "Book the approved pre-work audit and confirm required approval before starting.",
+      "steps": [
+        "Book an initial audit with an approved service provider.",
+        "Review the report and minimum upgrade requirements; confirm approval.",
+        "Complete the eligible work and retain itemized receipts.",
+        "Book the final inspection and submit the required payment and supporting documents."
+      ],
+      "checks": [
+        "Pre-work energy audit",
+        "Minimum efficiency requirements",
+        "Invoices and proof of income where required",
+        "Final inspection and payment documents"
+      ],
+      "url": "https://www.princeedwardisland.ca/en/information/energy/home-insulation-programs",
+      "source_date": "September 2, 2026",
+      "reviewed_at": "2026-11-29",
+      "warning": ""
+    },
+    {
+      "id": "qc-modest-income",
+      "name": "Quebec no-cost heat pumps for modest-income households",
+      "provinces": [
+        "QC"
+      ],
+      "projects": [
+        "heat-pump"
+      ],
+      "tenures": [
+        "owner",
+        "tenant",
+        "landlord"
+      ],
+      "status": "closed",
+      "summary": "Hydro-Québec states that registration for the 2026–2027 season has ended. Existing applications are being processed.",
+      "first": "Do not start a new installation assuming this closed intake will reimburse it.",
+      "steps": [
+        "Check the provider for a future intake or other current programs.",
+        "If already registered, follow the provider’s existing-application instructions."
+      ],
+      "checks": [
+        "Current intake status",
+        "Existing application status",
+        "Provider-selected installation route"
+      ],
+      "url": "https://hydroquebec.com/residential/energy-wise/financial-assistance/logisvert/modest-income-households/",
+      "source_date": "2026–2027 season",
+      "reviewed_at": "2026-11-29",
+      "warning": "Registration ended; not shown as an available new application."
+    },
+    {
+      "id": "federal-greener-homes-closed",
+      "name": "Former Canada Greener Homes Grant and Loan",
+      "provinces": [
+        "CA"
+      ],
+      "projects": [
+        "heat-pump",
+        "insulation",
+        "windows",
+        "air-sealing",
+        "water-heating",
+        "solar"
+      ],
+      "tenures": [
+        "owner"
+      ],
+      "status": "closed",
+      "summary": "The former federal grant and loan are closed to new applications. They are not interchangeable with the newer, provincially delivered affordability program.",
+      "first": "Use current provincial routes; do not plan around a new grant or loan application.",
+      "steps": [
+        "If already approved, use your existing program’s instructions.",
+        "For new work, check current provincial or utility programs and their pre-work requirements."
+      ],
+      "checks": [
+        "Closed program versus existing approved application",
+        "Current provincial alternatives"
+      ],
+      "url": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative/eligible-retrofits-grant-amounts.html",
+      "source_date": "Loan applications ended October 1, 2025; grant document deadline December 31, 2025",
+      "reviewed_at": "2026-11-29",
+      "warning": ""
+    }
+  ]
+}

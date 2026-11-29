@@ -1,0 +1,46 @@
+{
+  "default_province": "BC",
+  "default_project": "heat-pump",
+  "default_tenure": "owner",
+  "provinces": {
+    "BC": "British Columbia",
+    "AB": "Alberta",
+    "SK": "Saskatchewan",
+    "MB": "Manitoba",
+    "ON": "Ontario",
+    "QC": "Quebec",
+    "NB": "New Brunswick",
+    "NS": "Nova Scotia",
+    "PE": "Prince Edward Island",
+    "NL": "Newfoundland and Labrador",
+    "YT": "Yukon",
+    "NT": "Northwest Territories",
+    "NU": "Nunavut"
+  },
+  "projects": {
+    "heat-pump": "Space-heating heat pump",
+    "insulation": "Insulation",
+    "windows": "Windows and doors",
+    "air-sealing": "Air sealing",
+    "water-heating": "Heat-pump water heater",
+    "ventilation": "Ventilation",
+    "solar": "Solar / batteries"
+  },
+  "tenures": {
+    "owner": "Owner-occupant",
+    "tenant": "Tenant",
+    "landlord": "Landlord"
+  },
+  "guides": [
+    "bc-energy-savings",
+    "on-heat-pumps",
+    "on-assessed-upgrades",
+    "mb-assistance",
+    "ns-homewarming",
+    "nl-greener-homes",
+    "pei-free-insulation",
+    "pei-insulation-rebates",
+    "qc-modest-income",
+    "federal-greener-homes-closed"
+  ]
+}

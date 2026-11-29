@@ -1,7 +1,5 @@
-// Keep transformations separate from the DOM so they can be tested directly.
-export function cleanLines(text) {
-  if (typeof text !== 'string') throw new TypeError('Expected text');
-  const lines = text.split(/\r\n|\r|\n/).map(line => line.trim()).filter(Boolean);
-  const unique = [...new Set(lines)];
-  return { text: unique.join('\n'), count: unique.length, removed: lines.length - unique.length };
-}
+export function matches(programs,{province='',project='',tenure='',query=''}={}){const q=query.trim().toLocaleLowerCase();return programs.filter(p=>(!province||p.provinces.includes(province)||p.provinces.includes('CA'))&&(!project||p.projects.includes(project))&&(!tenure||p.tenures.includes(tenure))&&(!q||[p.name,p.summary,...p.checks].join(' ').toLocaleLowerCase().includes(q)))}
+export function groups(rows){return{routes:rows.filter(r=>r.status!=='closed'),closed:rows.filter(r=>r.status==='closed')}}
+export function stale(date,days,now=new Date()){return now-new Date(date+'T23:59:59Z')>days*86400000}
+export const stacking=['Ask each administrator whether the same project and invoice may receive another program’s support.','Disclose other grants and distinguish a co-funded provincial offer from an additional federal payment.','Confirm eligible costs, total funding caps, tax treatment and who receives payment in writing before relying on a combined amount.'];
+export function checklistText(programs){return['Rebate Routes — a planning checklist, not approval or a funding guarantee.',...programs.flatMap(p=>['',p.name+' · Reviewed '+p.reviewed_at,'Status: '+p.status,p.first,...p.steps.map(s=>'[ ] '+s),p.url]),'','Combining programs: verification questions',...stacking.map(s=>'[ ] '+s)].join('\n')}

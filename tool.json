@@ -1,16 +1,22 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "rebateroutes",
+  "title": "Rebate Routes",
+  "description": "Find home-energy rebate and direct-install program routes, check what must happen before work starts, and build an application checklist.",
+  "category": "field-kit",
+  "tags": [
+    "energy",
+    "rebates",
+    "Canada",
+    "home",
+    "heat pumps"
+  ],
+  "icon": "route",
+  "url": "/rebateroutes/",
+  "source": "https://github.com/jsdyer/rebateroutes",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "reference",
+    "detail": "Dated official program requirements and application sequences for selected home-energy offers in seven provinces, with closed intakes identified."
   }
 }

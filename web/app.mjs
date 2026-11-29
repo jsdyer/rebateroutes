@@ -1,40 +1,8 @@
-import { cleanLines } from './model.mjs';
-const input = document.querySelector('#input');
-const output = document.querySelector('#output');
-const status = document.querySelector('#status');
-const copy = document.querySelector('#copy');
-function update() {
-  const result = cleanLines(input.value);
-  output.value = result.text;
-  status.textContent = result.count
-    ? `${result.count} unique ${result.count === 1 ? 'line' : 'lines'}. ${result.removed} ${result.removed === 1 ? 'duplicate' : 'duplicates'} removed.`
-    : 'Paste one item per line or restore the example.';
-  copy.disabled = result.count === 0;
-}
-input.addEventListener('input', update);
-document.querySelector('#sample').addEventListener('click', () => {
-  input.value = input.defaultValue;
-  update();
-});
-document.querySelector('#clear').addEventListener('click', () => {
-  input.value = '';
-  update();
-  input.focus();
-});
-if (navigator.clipboard && window.isSecureContext) {
-  copy.hidden = false;
-  copy.disabled = true;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(output.value);
-      status.textContent = 'Result copied.';
-    } catch {
-      output.focus();
-      output.select();
-      status.textContent = 'Copy was unavailable. The result is selected so you can copy it manually.';
-    }
-  });
-}
-if (input.value) update();
-// Namespace future preference storage as coolcode:<tool-id>:<key>.
-// Do not persist pasted text or uploads by default.
+import{matches,groups,stale,stacking,checklistText}from'./model.mjs';
+const $=s=>document.querySelector(s),el=(t,text)=>{const n=document.createElement(t);if(text!==undefined)n.textContent=text;return n};let data,config,selected=new Set();
+const labels={'application-route':'Application route — confirm current intake','limited-funding':'Limited funding / possible waitlist','closed':'Closed to new applications'};
+function card(p){const a=el('article');a.className='record';a.append(el('h3',p.name),el('p',labels[p.status]),el('p',p.summary));if(p.warning){const w=el('p',p.warning);w.className='notice';a.append(w)}a.append(el('h4','Before starting'),el('p',p.first),el('h4','Application order'));const steps=el('ol');p.steps.forEach(s=>steps.append(el('li',s)));a.append(steps,el('h4','Confirm these conditions'));const checks=el('ul');p.checks.forEach(s=>checks.append(el('li',s)));a.append(checks);const link=el('a','Official requirements and application ↗');link.href=p.url;link.target='_blank';link.rel='noopener noreferrer';a.append(link,el('p','Reviewed '+p.reviewed_at+' · Provider date: '+p.source_date));if(p.status!=='closed'){const label=el('label');label.className='check';const input=el('input');input.type='checkbox';input.checked=selected.has(p.id);input.onchange=()=>{input.checked?selected.add(p.id):selected.delete(p.id);selectionStatus()};label.append(input,document.createTextNode('Include in my checklist'));a.append(label)}return a}
+function selectionStatus(){$('#selected-status').textContent=selected.size+' program route(s) in your checklist. Selection is not a finding that the programs can be combined.';$('#export').disabled=!selected.size}
+function render(){const all=matches(data.programs,{province:$('#province').value,project:$('#project').value,tenure:$('#tenure').value,query:$('#query').value}),g=groups(all);$('#results').replaceChildren(...g.routes.map(card));$('#closed').replaceChildren(...g.closed.map(card));$('#closed-section').hidden=!g.closed.length;$('#status').textContent=`${g.routes.length} potential route(s) and ${g.closed.length} closed-program reference(s) match these filters. Eligibility and funding are not determined here.`;if(!g.routes.length)$('#results').append(el('p','No current application route is included for this selection. This is a limited reviewed catalogue, not evidence that no programs exist. Check the federal directory and your utility.'));$('#review-warning').hidden=!stale(data.reviewed_at,data.review_after_days);selectionStatus();const params=new URLSearchParams({province:$('#province').value,project:$('#project').value,tenure:$('#tenure').value,q:$('#query').value});history.replaceState(null,'','?'+params)}
+for(const id of['province','project','tenure'])$('#'+id).onchange=()=>{selected.clear();render()};$('#search-form').onsubmit=e=>{e.preventDefault();render()};$('#export').onclick=()=>{const rows=data.programs.filter(p=>selected.has(p.id)&&p.status!=='closed'),a=el('a');a.href=URL.createObjectURL(new Blob([checklistText(rows)],{type:'text/plain;charset=utf-8'}));a.download='rebate-routes-checklist.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#share-status').textContent='Filter link copied.'}catch{$('#share-status').textContent='Copy the URL from your address bar.'}};
+try{[data,config]=await Promise.all(['./data/programs.json','./config.json'].map(async url=>{const r=await fetch(url);if(!r.ok)throw Error('Saved program reference could not be loaded. Use the official source guides below.');return r.json()}));const params=new URLSearchParams(location.search);for(const[id,key]of[['province','provinces'],['project','projects'],['tenure','tenures']]){const n=$('#'+id);n.append(new Option('Show all',''));for(const[k,v]of Object.entries(config[key]))n.append(new Option(v,k));const value=params.get(id)??config['default_'+id];n.value=Object.hasOwn(config[key],value)?value:''}$('#query').value=params.get('q')||'';const preset=params.get('program');if(preset){const p=data.programs.find(r=>r.id===preset);if(p){$('#province').value=p.provinces[0]==='CA'?'':p.provinces[0];$('#project').value='';$('#tenure').value='';$('#query').value=p.name}}$('#stacking').replaceChildren(...stacking.map(s=>el('li',s)));render()}catch(e){$('#status').textContent=e.message}

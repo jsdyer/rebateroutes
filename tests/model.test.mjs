@@ -1,21 +1,5 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
-});
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
-});
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });
+import test from'node:test';import assert from'node:assert/strict';import{matches,groups,stale,checklistText}from'../web/model.mjs';
+const p={id:'new',name:'New programme',provinces:['YT'],projects:['insulation'],tenures:['tenant'],status:'application-route',summary:'Assessment',checks:['Income'],steps:['Apply first'],first:'Approval first',url:'https://yukon.ca',reviewed_at:'2026-11-29'};
+test('new records and arbitrary keyword searches are independent of examples',()=>assert.equal(matches([p],{province:'YT',project:'insulation',tenure:'tenant',query:'assessment'}).length,1));
+test('closed offers never appear as application routes',()=>{const g=groups([p,{...p,id:'closed',status:'closed'}]);assert.equal(g.routes.length,1);assert.equal(g.closed.length,1)});
+test('checklist includes source and stacking questions, not a summed rebate',()=>{const text=checklistText([p]);assert.match(text,/Approval first/);assert.match(text,/https:\/\/yukon.ca/);assert.match(text,/co-funded/);assert.equal(stale('2026-11-29',30,new Date('2027-02-01')),true)});
