@@ -3,3 +3,20 @@ export function groups(rows){return{routes:rows.filter(r=>r.status!=='closed'),c
 export function stale(date,days,now=new Date()){return now-new Date(date+'T23:59:59Z')>days*86400000}
 export const stacking=['Ask each administrator whether the same project and invoice may receive another program’s support.','Disclose other grants and distinguish a co-funded provincial offer from an additional federal payment.','Confirm eligible costs, total funding caps, tax treatment and who receives payment in writing before relying on a combined amount.'];
 export function checklistText(programs){return['Rebate Routes — a planning checklist, not approval or a funding guarantee.',...programs.flatMap(p=>['',p.name+' · Reviewed '+p.reviewed_at,'Status: '+p.status,p.first,...p.steps.map(s=>'[ ] '+s),p.url]),'','Combining programs: verification questions',...stacking.map(s=>'[ ] '+s)].join('\n')}
+
+export function directoryMatches(data,{region='',project='',status='',condo=false,changes=false,q=''}={}){
+  const words=q.trim().toLocaleLowerCase().split(/\s+/);
+  const rank={'closing-soon':0,open:1,waitlist:2,upcoming:3,closed:4};
+  return data.programs.filter(p=>{
+    if(region&&!p.jurisdictions.includes(region)&&!p.jurisdictions.includes('CA'))return false;
+    if(project&&!p.categories.includes(project))return false;
+    if(status==='active'?!['open','closing-soon'].includes(p.status):status&&p.status!==status)return false;
+    if(condo&&!p.homeTypes?.includes('condo'))return false;
+    if(changes&&!Object.hasOwn(data.changes,p.id))return false;
+    const search=[p.name,p.administrator,p.summary,...p.regions||[],...p.audience].join(' ').toLocaleLowerCase();
+    return words.every(word=>search.includes(word));
+  }).sort((a,b)=>rank[a.status]-rank[b.status]||(a.deadline||'z').localeCompare(b.deadline||'z')||a.name.localeCompare(b.name));
+}
+export function answer(value){
+  return value===null||value===undefined?'Check with provider':typeof value==='boolean'?(value?'Yes':'No'):Array.isArray(value)?value.join(', '):String(value);
+}

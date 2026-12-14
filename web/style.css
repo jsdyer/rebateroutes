@@ -2,3 +2,15 @@
 
 select{appearance:none;padding-right:2.3rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 20 20'%3E%3Cpath d='m5 7 5 5 5-5' fill='none' stroke='%2350616a' stroke-width='2'/%3E%3C/svg%3E");background-position:right .7rem center;background-repeat:no-repeat}
 .check{display:flex;gap:.8rem;align-items:flex-start;margin:1rem 0}.check input{width:auto;margin-top:.3rem;flex-shrink:0}.record p,.record a{overflow-wrap:anywhere}.record li{margin:.6rem 0}
+#offers{scroll-margin-top:1rem}
+#offers .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+#offers .actions label{display:flex;align-items:center;gap:.5rem}
+#offers input[type=checkbox]{width:1.15rem;min-height:1.15rem;accent-color:var(--accent)}
+#offers .record{padding:1rem}
+#offers .record h3{font-size:1.07rem;line-height:1.35}
+#offers .record p{margin:.55rem 0}
+#offers .type{color:var(--accent)}
+#offers .changes{background:var(--pale);padding:.55rem}
+#hub-more{margin-top:1rem}#hub-total{font-weight:700}
+#offers select{min-width:0}
+@media(max-width:700px){#offers .filters{grid-template-columns:minmax(0,1fr)}#offers .actions button{width:100%}}

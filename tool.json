@@ -1,14 +1,17 @@
 {
   "id": "rebateroutes",
   "title": "Rebate Routes",
-  "description": "Find home-energy rebate and direct-install program routes, check what must happen before work starts, and build an application checklist.",
+  "description": "Find Canadian home-energy offers, see what changed in the rebate directory and build an application checklist from reviewed routes.",
   "category": "field-kit",
   "tags": [
     "energy",
     "rebates",
     "Canada",
     "home",
-    "heat pumps"
+    "heat pumps",
+    "RebateHub",
+    "condo",
+    "preapproval"
   ],
   "icon": "route",
   "url": "/rebateroutes/",
@@ -16,7 +19,24 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "reference",
-    "detail": "Dated official program requirements and application sequences for selected home-energy offers in seven provinces, with closed intakes identified."
+    "mode": "mixed",
+    "detail": "Selected official program guides in seven provinces, reviewed separately from weekly checks of the RebateHub.ca directory across Canada.",
+    "cadence": "Weekly",
+    "probes": [
+      {
+        "label": "RebateHub directory checked",
+        "url": "https://coolcode.ca/rebateroutes/data/rebate-status.json",
+        "path": [
+          "checked_at"
+        ],
+        "precision": "minute",
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "programs"
+        }
+      }
+    ]
   }
 }
