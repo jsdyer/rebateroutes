@@ -7,6 +7,12 @@ Filter home-energy program routes by province, project, role or keyword. See wha
 Open the Canada-wide directory for additional RebateHub listings. Try BC, heat pumps and the explicit condo filter. Review waitlists, intake changes, deadlines and local conditions. Each listing links to its provider and stays separate from the checklist.
 <!-- /coolcode:guide -->
 
+## Using the project checklist
+
+Choose a province, project and role. Use **Find routes** to apply a keyword and move to the matching programs. **Clear all filters** shows the whole reviewed catalogue. **Load example** restores the configured defaults. The separate directory shortcut counts open or closing-soon listings by province and upgrade only. It labels the wider search when no equivalent upgrade category is available. Check the listing’s geographic restrictions and terms directly with its provider.
+
+Select **Include in my checklist**, then **View checklist**. Tick completed application steps as you review each program. The text download includes your check marks, program warnings, conditions to verify, source links and questions about combining programs. Progress is a personal reminder only. Removing a route or changing province, project or role removes it from the download. Selecting the same route again restores its step marks until you reload or leave the page. Copied filter links contain no check marks or program selections.
+
 ## Source review and boundaries
 
 `web/data/programs.json` contains the dated summaries, provider publication dates when stated, intake labels, required order of steps and exact primary-source links. `application-route` means a provider describes an application route, not confirmed funding availability for every visitor. Newfoundland and Labrador's provider warns of a potential funding queue; Québec's seasonal no-cost heat-pump registration and former federal programs are marked closed.

@@ -1,4 +1,51 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Energy Rebates and Pre-Approval Checklists in Canada · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head><body data-tool-id="{{TOOL_ID}}"><header><a href="https://coolcode.ca/">CoolCode / Home energy</a><a href="#guides">Program guides</a></header><main><p class="eyebrow">Find the route before starting the work</p><h1>{{TITLE}}</h1><p class="intro">Choose your province, home project and role. See which application steps come first, then save a checklist of programs to verify.</p>{{COMMITMENTS}}<p class="notice">A matching program is a lead to check, not confirmation of eligibility or available funding. Review the official terms before committing to work. Many programs require approval or an assessment before installation; this tool does not apply on your behalf.</p><!-- review-summary --><p id="review-warning" class="notice" hidden>This reference is past its routine review interval. Confirm intake status and requirements with the provider before planning around an offer.</p><nav aria-label="Explore rebate sources" class="actions"><a href="#search-form">Reviewed checklists</a> · <a id="hub-jump" href="#offers">Explore the Canada-wide directory ↓</a></nav><section class="search-panel"><form id="search-form"><div class="filters"><label>Province or territory<select id="province"></select></label><label>Home project<select id="project"></select></label><label>Your role<select id="tenure"></select></label></div><label for="query">Program, utility or requirement</label><input id="query" type="search" placeholder="For example: assessment or insulation" maxlength="160"><button>Find routes</button></form><p>Example: a BC homeowner considering a heat pump. No income, address or utility account number is collected.</p></section><p id="status" role="status">Loading the dated program reference…</p><div id="results" class="results"><!-- initial-results --></div><section id="closed-section"><h2>Closed programs matching your search</h2><p>Kept visible to distinguish older offers from programs accepting new applications.</p><div id="closed" class="results"></div></section><section class="search-panel"><h2>Your application checklist</h2><p id="selected-status">Select a program above to prepare a checklist.</p><div class="actions"><button id="export" disabled>Download selected checklist</button><button id="share">Copy filter link</button><span id="share-status" role="status"></span></div><h3>Before combining support</h3><ul id="stacking"><li>Ask each administrator whether the same project and invoice can receive other funding.</li><li>A co-funded provincial offer is not automatically an additional federal rebate.</li><li>Confirm eligible costs, caps and payment arrangements in writing.</li></ul><p>No rebate totals or savings promises are calculated. Checklists are kept only for this page session and downloads stay on your device.</p></section><section id="offers" class="search-panel">
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Energy Rebates and Pre-Approval Checklists in Canada · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head><body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#search-form">Skip to filters</a>
+<header><a href="https://coolcode.ca/">CoolCode / Home energy</a><a href="#guides">Program guides</a></header>
+<main>
+<div class="intro-block">
+  <div class="intro-copy">
+    <p class="eyebrow">Home energy · Canada</p>
+    <h1>{{TITLE}}</h1>
+    <p class="intro">Choose a project and check what needs to happen before work starts. Build a checklist to take to your contractor.</p>
+    {{COMMITMENTS}}
+  </div>
+</div>
+<nav aria-label="Explore rebate sources" class="routes">
+  <a href="#search-form">Reviewed checklists</a>
+  <a href="#checklist" id="my-list">My checklist <span id="cart">0</span></a>
+  <a id="hub-jump" href="#offers">Explore the Canada-wide directory ↓</a>
+</nav>
+<section class="search-panel finder">
+  <form id="search-form">
+    <div class="filters">
+      <label>Province or territory<select id="province"></select></label>
+      <label>Home project<select id="project"></select></label>
+      <label>Your role<select id="tenure"></select></label>
+    </div>
+    <div class="query-line">
+      <label for="query">Program, utility or requirement<input id="query" type="search" placeholder="Try assessment or insulation" maxlength="160"></label>
+      <button type="submit">Find routes ↓</button>
+    </div>
+  </form>
+  <div class="tools">
+    <button type="button" id="all-routes">Clear all filters</button>
+    <button type="button" id="example">Load example</button>
+    <span>Example · BC homeowner considering a heat pump. No income, address or utility account number is collected.</span>
+  </div>
+</section>
+<div class="guidance"><p class="notice">A matching program is a lead to check, not confirmation of eligibility or available funding. Review the official terms before committing to work. Many programs require approval or an assessment before installation; this tool does not apply on your behalf.</p><!-- review-summary --><p id="review-warning" class="notice" hidden>This reference is past its routine review interval. Confirm intake status and requirements with the provider before planning around an offer.</p></div>
+<div id="matches">
+  <p id="status" role="status" tabindex="-1">Loading the dated program reference…</p>
+  <a href="#closed-section" id="past" hidden>Closed programs ↓</a>
+  <a id="more-leads" href="#offers" hidden>Check the directory ↓</a>
+</div>
+<div id="results" class="results"><!-- initial-results --></div>
+<section id="checklist" class="search-panel" tabindex="-1"><h2>Your application checklist</h2><p id="selected-status" role="status">Select a program above to prepare a checklist.</p><div id="tasks"></div><p id="progress" role="status" hidden></p><div class="actions"><button id="export" disabled>Download selected checklist</button><button id="share">Copy filter link</button><span id="share-status" role="status"></span></div><p><a href="#search-form">Change filters ↑</a> · <a href="#status">Review matches ↑</a></p><h3>Before combining support</h3><ul id="stacking"><li>Ask each administrator whether the same project and invoice can receive other funding.</li><li>A co-funded provincial offer is not automatically an additional federal rebate.</li><li>Confirm eligible costs, caps and payment arrangements in writing.</li></ul><p>No rebate totals or savings promises are calculated. Checklists are kept only for this page session and downloads stay on your device.</p></section>
+<section id="closed-section">
+  <h2>Closed programs matching your search</h2>
+  <p>Kept visible to distinguish older offers from programs accepting new applications.</p>
+  <div id="closed" class="results"></div>
+</section>
+<section id="offers" class="search-panel">
 <p class="eyebrow">Across Canada · Weekly directory check</p>
 <h2>What’s changed in home rebates?</h2>
 <p>Explore more leads from RebateHub, including utility and municipal offers. These listings are separate from the reviewed checklists above. Confirm the intake, service area and qualifying work directly with the program before you spend.</p>

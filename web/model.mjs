@@ -2,7 +2,27 @@ export function matches(programs,{province='',project='',tenure='',query=''}={})
 export function groups(rows){return{routes:rows.filter(r=>r.status!=='closed'),closed:rows.filter(r=>r.status==='closed')}}
 export function stale(date,days,now=new Date()){return now-new Date(date+'T23:59:59Z')>days*86400000}
 export const stacking=['Ask each administrator whether the same project and invoice may receive another program’s support.','Disclose other grants and distinguish a co-funded provincial offer from an additional federal payment.','Confirm eligible costs, total funding caps, tax treatment and who receives payment in writing before relying on a combined amount.'];
-export function checklistText(programs){return['Rebate Routes — a planning checklist, not approval or a funding guarantee.',...programs.flatMap(p=>['',p.name+' · Reviewed '+p.reviewed_at,'Status: '+p.status,p.first,...p.steps.map(s=>'[ ] '+s),p.url]),'','Combining programs: verification questions',...stacking.map(s=>'[ ] '+s)].join('\n')}
+export function selectionProgress(programs, completed) {
+  let total = 0, done = 0;
+  for (const p of programs) {
+    total += p.steps.length;
+    done += p.steps.filter((_, i) => completed.get(p.id)?.has(i)).length;
+  }
+  return {total, done};
+}
+
+export function checklistText(programs, completed = new Map()) {
+  return [
+    'Rebate Routes — a planning checklist, not approval or a funding guarantee.',
+    ...programs.flatMap(p => [
+      '', p.name+' · Reviewed '+p.reviewed_at, 'Status: '+p.status,
+      ...(p.warning ? [p.warning] : []), p.first,
+      ...p.steps.map((s, i) => (completed.get(p.id)?.has(i) ? '[x] ' : '[ ] ') + s),
+      'Confirm these conditions', ...p.checks.map(s => '• '+s), p.url
+    ]),
+    '', 'Combining programs: verification questions', ...stacking.map(s=>'[ ] '+s)
+  ].join('\n');
+}
 
 export function directoryMatches(data,{region='',project='',status='',condo=false,changes=false,q=''}={}){
   const words=q.trim().toLocaleLowerCase().split(/\s+/);

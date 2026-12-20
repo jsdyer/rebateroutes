@@ -60,21 +60,48 @@ export async function start(config){
   }
   function load(){
     if(location.hash.startsWith('#offers?')){
+      notice.hidden=true;
       reset(Object.fromEntries(new URLSearchParams(location.hash.slice(8))));
       document.getElementById('offers').scrollIntoView();
-    }else reset(matched());
+    }else useFilters();
   }
   ui('date').textContent='Directory edition '+data.updatedAt+' · CoolCode checked '+stamp.checked_at.slice(0,10)+' UTC';
-  ui('jump').textContent='Browse '+data.count+' RebateHub listings across Canada ↓';
+  ui('jump').textContent='Canada-wide directory · '+data.count+' listings ↓';
   ui('compare').textContent=data.comparedWith?
     'Last recorded changes since '+data.comparedWith+' · '+Object.keys(data.changes).length+' added or updated.'+(data.removed.length?' Missing from the later edition (status unknown) · '+data.removed.join(', '):''):
     'This is the first saved edition. Changes will appear after the first difference in a weekly check.';
   ui('changes').disabled=!data.comparedWith;
   for(const k of controls)ui(k).oninput=()=>render();
   ui('all').onclick=()=>reset({});
-  ui('match').onclick=()=>reset(matched());
+  const leads=document.getElementById('more-leads');
+  const notice=make('p','');
+  notice.className='notice';
+  ui('controls').prepend(notice);
+  function useFilters(){
+    const selection=matched();
+    notice.hidden=!selection.project||projects.includes(selection.project);
+    notice.textContent=notice.hidden?'':'There is no matching directory category for this project. Showing all upgrades in the selected area.';
+    reset(selection);
+  }
+  function updateLeads(){
+    const selection=matched();
+    const exact=!selection.project||projects.includes(selection.project);
+    if(!exact)selection.project='';
+    const count=directoryMatches(data,selection).length;
+    const region=selection.region||'Canada';
+    const coverage=selection.project?'this upgrade':'all upgrades';
+    leads.textContent='Directory · '+region+' · '+coverage+' · '+count+' open or closing soon ↓';
+    leads.hidden=false;
+  }
+  leads.onclick=useFilters;
+  for(const id of ['province','project'])document.getElementById(id).addEventListener('change',updateLeads);
+  for(const id of ['example','all-routes'])document.getElementById(id).addEventListener('click',updateLeads);
+  ui('match').onclick=useFilters;
   ui('more').onclick=()=>{limit+=10;render(true)};
-  ui('jump').onclick=()=>reset(matched());
+  ui('jump').onclick=useFilters;
+  for(const k of ['project','region'])ui(k).addEventListener('input',()=>{notice.hidden=true});
+  ui('all').addEventListener('click',()=>{notice.hidden=true});
+  updateLeads();
   window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#offers?'))load()});
   ui('controls').hidden=false;load();
 }
